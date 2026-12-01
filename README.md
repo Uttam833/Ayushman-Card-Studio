@@ -1,16 +1,16 @@
-# Ayushman Card Studio v2
+# Ayushman Card Studio V14
 
-- Automatic card-boundary detection using OpenCV.js contours, with manual drag-to-crop fallback.
-- Assign detected crop as front/back.
-- Export front and back PNGs at 2031 × 1276 px (target 600 DPI for 86 × 54 mm).
-- Generate a two-page A4 PDF: front centered on page 1, back centered on page 2, both at exact 86 × 54 mm with cut marks.
-- Browser-only processing; external libraries load from CDNs.
+## Manual selection with edge protection
+- Drag around the complete card; the cropper adds a 3.5% safety margin around the selection.
+- The expanded selection is fitted proportionally inside an 86 × 54 mm output canvas.
+- No stretching or intentional side-cropping. White padding is used when aspect ratios differ.
+- If the selection is more than the safety margin too tight, missing pixels cannot be recreated; make sure all card edges are within the selected area.
 
-## GitHub Pages deployment
-Upload `index.html` to the root of a public GitHub repository, then enable Settings → Pages → Deploy from a branch → main → /(root).
+## Output
+- One-page A4 portrait PDF.
+- Front on the left, back on the right.
+- Each output card canvas is 86 × 54 mm (2031 × 1276 px target at 600 DPI).
+- No software-added labels, crop marks, or generation date.
+- Print A4 portrait at Actual Size / 100%; disable Fit to Page.
 
-## Important detection note
-Automatic contour detection is heuristic and depends on the source PDF layout, contrast, and card border. If no clear card-like rectangle is detected, draw the crop manually and assign it as front or back. Review the preview before printing.
-
-## Print
-Print the generated PDF on A4 paper at Actual Size / 100%. Disable Fit to Page. Duplex alignment depends on the printer; test on plain paper first.
+PDF processing is performed locally in the browser.
