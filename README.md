@@ -1,28 +1,16 @@
-# Ayushman Card Studio
+# Ayushman Card Studio v2
 
-A browser-based Ayushman card PDF cropper with 600 DPI PNG export.
+- Automatic card-boundary detection using OpenCV.js contours, with manual drag-to-crop fallback.
+- Assign detected crop as front/back.
+- Export front and back PNGs at 2031 × 1276 px (target 600 DPI for 86 × 54 mm).
+- Generate a two-page A4 PDF: front centered on page 1, back centered on page 2, both at exact 86 × 54 mm with cut marks.
+- Browser-only processing; external libraries load from CDNs.
 
-## Run locally
-1. Extract the ZIP.
-2. Open `index.html` in a modern browser, or serve the folder with a local static server.
-3. Internet access is needed to load the PDF.js library from its CDN. PDF files themselves are processed locally in the browser.
+## GitHub Pages deployment
+Upload `index.html` to the root of a public GitHub repository, then enable Settings → Pages → Deploy from a branch → main → /(root).
 
-## Use
-1. Upload a PDF.
-2. Select the PDF page containing the card.
-3. Drag around the card area in the preview.
-4. Assign the selection as FRONT or BACK.
-5. Download the PNG output.
+## Important detection note
+Automatic contour detection is heuristic and depends on the source PDF layout, contrast, and card border. If no clear card-like rectangle is detected, draw the crop manually and assign it as front or back. Review the preview before printing.
 
-## Output specification
-- Physical target: 86 × 54 mm
-- PNG pixel dimensions: 2031 × 1276
-- Intended resolution: 600 DPI
-- Output: PNG
-
-The app resamples the selected source region to the target pixel dimensions. It cannot add genuine detail absent from the source PDF. Print at 100% / Actual Size; disable Fit to Page.
-
-## Notes
-- This version uses manual crop selection rather than automatic card detection, because source PDFs can have different layouts and margins.
-- It does not upload or store user PDFs.
-- This is an independent implementation inspired by the workflow, not a copy of the reference site's proprietary code or branding.
+## Print
+Print the generated PDF on A4 paper at Actual Size / 100%. Disable Fit to Page. Duplex alignment depends on the printer; test on plain paper first.
