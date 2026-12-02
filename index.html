@@ -37,6 +37,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .topbar {
@@ -101,13 +104,15 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1320px;
       margin: 22px auto;
-      padding: 0 18px 44px;
+      padding: 0 18px 28px;
       display: grid;
       grid-template-columns: 1.05fr 1.25fr;
       gap: 22px;
       align-items: start;
+      flex: 1;
     }
 
     @media (max-width: 1020px) {
@@ -406,6 +411,15 @@
       border-color: transparent;
     }
 
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
     @media print {
       @page {
         size: auto;
@@ -419,7 +433,7 @@
         background: #ffffff !important;
       }
 
-      .topbar, .no-print {
+      .topbar, .no-print, .site-footer {
         display: none !important;
       }
 
@@ -565,6 +579,10 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    made with ❤️ by Uttam
+  </footer>
 
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -819,7 +837,6 @@
       const currentRatio = w / h;
 
       if (Math.abs(currentRatio - targetRatio) < 0.35) {
-        // Anchor top edge to avoid adding extra blank space at the top
         if (currentRatio > targetRatio) {
           h = w / targetRatio;
         } else {
