@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayushman Card Crop &amp; Print Studio</title>
+  <title>Card Crop &amp; Print Studio — Ayushman, e-Shram, ABHA, Voter &amp; Aadhaar</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -45,14 +45,14 @@
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -82,15 +82,55 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     .brand p {
       margin: 1px 0 0;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    .doc-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .doc-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .doc-menu-btn:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .doc-menu-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .doc-menu-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .pill {
@@ -105,8 +145,8 @@
 
     .container {
       width: 100%;
-      max-width: 1320px;
-      margin: 22px auto;
+      max-width: 1340px;
+      margin: 20px auto;
       padding: 0 18px 28px;
       display: grid;
       grid-template-columns: 1.05fr 1.25fr;
@@ -467,10 +507,51 @@
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">A</div>
         <div>
-          <h1>Ayushman Card Crop &amp; Print Studio</h1>
-          <p>Auto front &amp; back detection • PVC &amp; Lamination print templates</p>
+          <h1 id="appTitle">Ayushman Card Crop &amp; Print Studio</h1>
+          <p id="appSubtitle">Auto front &amp; back detection • PVC &amp; Lamination print templates</p>
         </div>
       </div>
+
+      <nav class="doc-menu" aria-label="Card Document Types">
+        <button type="button" class="doc-menu-btn active" data-doc="ayushman">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-7-4.6-9.3-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9Z"/>
+          </svg>
+          Ayushman
+        </button>
+
+        <button type="button" class="doc-menu-btn" data-doc="eshram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          </svg>
+          e-Shram
+        </button>
+
+        <button type="button" class="doc-menu-btn" data-doc="abha">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          ABHA
+        </button>
+
+        <button type="button" class="doc-menu-btn" data-doc="voter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4"/>
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+          </svg>
+          Voter
+        </button>
+
+        <button type="button" class="doc-menu-btn" data-doc="aadhaar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          Aadhaar
+        </button>
+      </nav>
+
       <span class="pill" id="sizeBadge">PVC (85.6 × 54 mm)</span>
     </div>
   </header>
@@ -478,12 +559,12 @@
   <main class="container">
     <section class="panel no-print">
       <div class="panel-header">
-        <h2>1. Upload &amp; Auto-Detect</h2>
-        <span class="step-tag">Step 1</span>
+        <h2 id="uploadHeading">1. Upload Ayushman PDF / Image</h2>
+        <span class="step-tag" id="docTag">Ayushman</span>
       </div>
 
       <div class="drop-zone" id="dropZone">
-        <strong>Click to choose Ayushman PDF / Image</strong>
+        <strong id="dropTitle">Click to choose Ayushman PDF / Image</strong>
         <span>or drag and drop a file here • Processed locally in your browser</span>
         <input type="file" id="fileInput" accept=".pdf,image/png,image/jpeg,image/webp" hidden />
       </div>
@@ -495,8 +576,8 @@
 
         <select id="layoutMode" style="margin-left:auto;" aria-label="Layout Detection Mode">
           <option value="horizontal">Side-by-Side (Left / Right)</option>
-          <option value="auto">Auto Detect</option>
           <option value="vertical">Stacked (Top / Bottom)</option>
+          <option value="auto">Auto Detect</option>
         </select>
         <button type="button" class="primary" id="reDetectBtn" disabled>Re-Detect</button>
       </div>
@@ -588,6 +669,49 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
+    const DOC_PROFILES = {
+      ayushman: {
+        name: "Ayushman Card",
+        slug: "ayushman",
+        defaultLayout: "horizontal",
+        fixedFront: { x: 316, y: 284, w: 918, h: 462 },
+        fixedBack: { x: 1336, y: 284, w: 918, h: 462 },
+        backY: null,
+      },
+      eshram: {
+        name: "e-Shram Card",
+        slug: "eshram",
+        defaultLayout: "vertical",
+        fixedFront: null,
+        fixedBack: null,
+        backY: 615,
+      },
+      abha: {
+        name: "ABHA Card",
+        slug: "abha",
+        defaultLayout: "horizontal",
+        fixedFront: null,
+        fixedBack: { x: 980, y: 283, w: 739, h: 468 },
+        backY: null,
+      },
+      voter: {
+        name: "Voter ID Card (e-EPIC)",
+        slug: "voter-epic",
+        defaultLayout: "horizontal",
+        fixedFront: null,
+        fixedBack: { x: 980, y: 283, w: 739, h: 468 },
+        backY: null,
+      },
+      aadhaar: {
+        name: "Aadhaar Card",
+        slug: "aadhaar",
+        defaultLayout: "vertical",
+        fixedFront: null,
+        fixedBack: null,
+        backY: null,
+      },
+    };
+
     const TEMPLATES = {
       pvc: {
         label: "PVC (85.6 × 54 mm)",
@@ -606,6 +730,13 @@
         outHeightPx: 673,
       },
     };
+
+    const docButtons = document.querySelectorAll(".doc-menu-btn");
+    const appTitle = document.getElementById("appTitle");
+    const appSubtitle = document.getElementById("appSubtitle");
+    const uploadHeading = document.getElementById("uploadHeading");
+    const dropTitle = document.getElementById("dropTitle");
+    const docTag = document.getElementById("docTag");
 
     const dropZone = document.getElementById("dropZone");
     const fileInput = document.getElementById("fileInput");
@@ -651,11 +782,39 @@
     const printBtn = document.getElementById("printBtn");
     const printSheet = document.getElementById("printSheet");
 
+    let activeDoc = "ayushman";
     let activeTemplate = "pvc";
     let pdfDoc = null;
     let currentPage = 1;
     let boxes = { front: null, back: null };
     let croppedData = { front: null, back: null };
+
+    function selectDocType(docKey) {
+      activeDoc = docKey;
+      const profile = DOC_PROFILES[docKey];
+
+      docButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.doc === docKey);
+      });
+
+      const shortLabel = profile.name.replace(" Card", "").replace(" (e-EPIC)", "");
+      appTitle.textContent = `${profile.name} Crop & Print Studio`;
+      appSubtitle.textContent = `Auto front & back detection for ${profile.name} • PVC & Lamination print templates`;
+      uploadHeading.textContent = `1. Upload ${profile.name} PDF / Image`;
+      dropTitle.textContent = `Click to choose ${profile.name} PDF / Image`;
+      docTag.textContent = shortLabel;
+      document.title = `${profile.name} Crop & Print Studio`;
+
+      layoutMode.value = profile.defaultLayout;
+
+      if (sourceCanvas.width && sourceCanvas.height) {
+        runAutoDetect();
+      }
+    }
+
+    docButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectDocType(btn.dataset.doc));
+    });
 
     function setPrintTemplate(mode) {
       activeTemplate = mode;
@@ -675,8 +834,18 @@
           : `PVC template selected (<strong>85.6 × 54 mm</strong>). Set browser print <strong>Scale = 100%</strong> and <strong>Margins = None</strong>.`;
 
       if (sourceCanvas.width && sourceCanvas.height && boxes.front && boxes.back) {
-        boxes.front = normalizeCardAspect(boxes.front, sourceCanvas.width, sourceCanvas.height);
-        boxes.back = normalizeCardAspect(boxes.back, sourceCanvas.width, sourceCanvas.height);
+        const profile = DOC_PROFILES[activeDoc];
+        if (!profile.fixedFront) {
+          boxes.front = normalizeCardAspect(boxes.front, sourceCanvas.width, sourceCanvas.height);
+        } else {
+          boxes.front = { ...profile.fixedFront };
+        }
+        if (!profile.fixedBack) {
+          boxes.back = normalizeCardAspect(boxes.back, sourceCanvas.width, sourceCanvas.height);
+          applyDocSpecificBackY();
+        } else {
+          boxes.back = { ...profile.fixedBack };
+        }
         syncInputsFromBoxes();
         applyCropsAndOverlay();
       } else {
@@ -705,7 +874,7 @@
 
     async function handleFile(file) {
       statusBar.className = "status-bar";
-      statusBar.textContent = "Rendering document and trimming top whitespace...";
+      statusBar.textContent = `Rendering ${DOC_PROFILES[activeDoc].name} and auto-detecting sides...`;
 
       if (file.type === "application/pdf") {
         const buffer = await file.arrayBuffer();
@@ -768,7 +937,7 @@
     reDetectBtn.addEventListener("click", runAutoDetect);
     layoutMode.addEventListener("change", runAutoDetect);
 
-    function findInkRegions(subX, subY, subW, subH, imgData, fullW) {
+    function findInkRegions(subX, subY, subW, subH, imgData, fullW, minCardHFrac = 0.14) {
       const data = imgData.data;
       const rowCounts = new Int32Array(subH);
 
@@ -794,7 +963,7 @@
         } else if ((rowCounts[y] < minRowInk || y === subH - 1) && inSeg) {
           const segEnd = rowCounts[y] >= minRowInk ? y : y - 1;
           inSeg = false;
-          if (segments.length && segStart - segments[segments.length - 1].end < 14) {
+          if (segments.length && segStart - segments[segments.length - 1].end < 10) {
             segments[segments.length - 1].end = segEnd;
           } else {
             segments.push({ start: segStart, end: segEnd });
@@ -802,7 +971,7 @@
         }
       }
 
-      const minCardH = Math.floor(subH * 0.14);
+      const minCardH = Math.floor(subH * minCardHFrac);
       const cardRowSegs = segments.filter((s) => s.end - s.start >= minCardH);
 
       return cardRowSegs.map((seg) => {
@@ -831,13 +1000,15 @@
       });
     }
 
-    function normalizeCardAspect(box, maxW, maxH) {
+    function normalizeCardAspect(box, maxW, maxH, forceRatio = false) {
       const targetRatio = TEMPLATES[activeTemplate].ratio;
       let { x, y, w, h } = box;
       const currentRatio = w / h;
 
-      if (Math.abs(currentRatio - targetRatio) < 0.35) {
-        if (currentRatio > targetRatio) {
+      if (forceRatio || Math.abs(currentRatio - targetRatio) < 0.45) {
+        if (forceRatio) {
+          h = w / targetRatio;
+        } else if (currentRatio > targetRatio) {
           h = w / targetRatio;
         } else {
           const cx = x + w / 2;
@@ -856,12 +1027,36 @@
       };
     }
 
+    function applyDocSpecificBackY() {
+      const profile = DOC_PROFILES[activeDoc];
+      if (!boxes.back || typeof profile.backY !== "number") return;
+      const maxY = Math.max(0, sourceCanvas.height - boxes.back.h);
+      boxes.back.y = Math.min(maxY, Math.max(0, profile.backY));
+    }
+
     function runAutoDetect() {
       const W = sourceCanvas.width;
       const H = sourceCanvas.height;
       if (!W || !H) return;
 
       const tpl = TEMPLATES[activeTemplate];
+      const profile = DOC_PROFILES[activeDoc];
+
+      if (profile.fixedFront) {
+        boxes.front = { ...profile.fixedFront };
+      }
+      if (profile.fixedBack) {
+        boxes.back = { ...profile.fixedBack };
+      }
+
+      if (profile.fixedFront && profile.fixedBack) {
+        syncInputsFromBoxes();
+        applyCropsAndOverlay();
+        statusBar.className = "status-bar ok";
+        statusBar.textContent = `${profile.name} using fixed coordinates (${tpl.label}).`;
+        return;
+      }
+
       const scanScale = Math.min(1, 800 / W);
       const sW = Math.round(W * scanScale);
       const sH = Math.round(H * scanScale);
@@ -874,57 +1069,95 @@
       const imgData = sCtx.getImageData(0, 0, sW, sH);
 
       const mode = layoutMode.value;
-      const halfW = Math.floor(sW / 2);
-      const leftRegions = findInkRegions(0, 0, halfW, sH, imgData, sW);
-      const rightRegions = findInkRegions(halfW, 0, sW - halfW, sH, imgData, sW);
-
       let frontScan = null;
       let backScan = null;
 
-      if (mode === "horizontal" || (mode === "auto" && leftRegions.length >= 1 && rightRegions.length >= 1)) {
-        if (leftRegions.length) frontScan = leftRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0];
-        if (rightRegions.length) backScan = rightRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0];
-      }
-
-      if ((!frontScan || !backScan) && mode !== "horizontal") {
-        const fullRegions = findInkRegions(0, 0, sW, sH, imgData, sW);
+      if (mode === "vertical") {
+        const fullRegions = findInkRegions(0, 0, sW, sH, imgData, sW, 0.11);
         if (fullRegions.length >= 2) {
-          frontScan = fullRegions[0];
-          backScan = fullRegions[1];
+          const sortedByArea = [...fullRegions].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2);
+          sortedByArea.sort((a, b) => a.y - b.y);
+          frontScan = sortedByArea[0];
+          backScan = sortedByArea[1];
         } else if (fullRegions.length === 1) {
           const r = fullRegions[0];
-          frontScan = { x: r.x, y: r.y, w: r.w, h: Math.floor(r.h * 0.48) };
-          backScan = { x: r.x, y: r.y + Math.floor(r.h * 0.52), w: r.w, h: Math.floor(r.h * 0.48) };
+          const halfH = Math.floor(r.h * 0.48);
+          frontScan = { x: r.x, y: r.y, w: r.w, h: halfH };
+          backScan = { x: r.x, y: r.y + Math.floor(r.h * 0.52), w: r.w, h: halfH };
+        }
+      } else {
+        const halfW = Math.floor(sW / 2);
+        const leftRegions = findInkRegions(0, 0, halfW, sH, imgData, sW, 0.12);
+        const rightRegions = findInkRegions(halfW, 0, sW - halfW, sH, imgData, sW, 0.12);
+
+        if (leftRegions.length) frontScan = leftRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0];
+
+        if (activeDoc === "voter" && frontScan) {
+          const rightBand = rightRegions.length
+            ? rightRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0]
+            : null;
+          const backX = rightBand ? Math.max(halfW, rightBand.x) : Math.max(halfW, frontScan.x + frontScan.w + Math.round(sW * 0.02));
+          const backW = rightBand
+            ? Math.min(sW - backX - 4, Math.max(frontScan.w, rightBand.w))
+            : Math.min(frontScan.w, sW - backX - 16);
+          backScan = {
+            x: backX,
+            y: frontScan.y,
+            w: backW,
+            h: backW / tpl.ratio,
+          };
+        } else if (mode === "horizontal" || (mode === "auto" && leftRegions.length >= 1 && rightRegions.length >= 1)) {
+          if (rightRegions.length) backScan = rightRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0];
+        }
+
+        if ((!frontScan || !backScan) && mode === "auto") {
+          const fullRegions = findInkRegions(0, 0, sW, sH, imgData, sW, 0.11);
+          if (fullRegions.length >= 2) {
+            const topTwo = [...fullRegions].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2);
+            topTwo.sort((a, b) => a.y - b.y);
+            frontScan = topTwo[0];
+            backScan = topTwo[1];
+          }
         }
       }
 
       if (!frontScan) {
-        frontScan = { x: sW * 0.06, y: sH * 0.08, w: sW * 0.41, h: (sW * 0.41) / tpl.ratio };
+        frontScan = mode === "vertical"
+          ? { x: sW * 0.12, y: sH * 0.08, w: sW * 0.76, h: (sW * 0.76) / tpl.ratio }
+          : { x: sW * 0.06, y: sH * 0.08, w: sW * 0.41, h: (sW * 0.41) / tpl.ratio };
       }
       if (!backScan) {
-        backScan = { x: sW * 0.53, y: sH * 0.08, w: sW * 0.41, h: (sW * 0.41) / tpl.ratio };
+        backScan = mode === "vertical"
+          ? { x: sW * 0.12, y: sH * 0.48, w: sW * 0.76, h: (sW * 0.76) / tpl.ratio }
+          : { x: sW * 0.53, y: sH * 0.08, w: sW * 0.41, h: (sW * 0.41) / tpl.ratio };
       }
 
       const inv = 1 / scanScale;
-      boxes.front = normalizeCardAspect({
-        x: frontScan.x * inv,
-        y: frontScan.y * inv,
-        w: frontScan.w * inv,
-        h: frontScan.h * inv,
-      }, W, H);
 
-      boxes.back = normalizeCardAspect({
-        x: backScan.x * inv,
-        y: backScan.y * inv,
-        w: backScan.w * inv,
-        h: backScan.h * inv,
-      }, W, H);
+      if (!profile.fixedFront) {
+        boxes.front = normalizeCardAspect({
+          x: frontScan.x * inv,
+          y: frontScan.y * inv,
+          w: frontScan.w * inv,
+          h: frontScan.h * inv,
+        }, W, H, false);
+      }
+
+      if (!profile.fixedBack) {
+        boxes.back = normalizeCardAspect({
+          x: backScan.x * inv,
+          y: backScan.y * inv,
+          w: backScan.w * inv,
+          h: backScan.h * inv,
+        }, W, H, activeDoc === "voter");
+        applyDocSpecificBackY();
+      }
 
       syncInputsFromBoxes();
       applyCropsAndOverlay();
 
       statusBar.className = "status-bar ok";
-      statusBar.textContent = `Cards detected with tight top spacing (${tpl.label}).`;
+      statusBar.textContent = `${profile.name} detected (${tpl.label}).`;
     }
 
     function syncInputsFromBoxes() {
@@ -1011,10 +1244,10 @@
     }
 
     downloadFrontBtn.addEventListener("click", () =>
-      downloadDataUrl(croppedData.front, `ayushman-front-${activeTemplate}.png`)
+      downloadDataUrl(croppedData.front, `${DOC_PROFILES[activeDoc].slug}-front-${activeTemplate}.png`)
     );
     downloadBackBtn.addEventListener("click", () =>
-      downloadDataUrl(croppedData.back, `ayushman-back-${activeTemplate}.png`)
+      downloadDataUrl(croppedData.back, `${DOC_PROFILES[activeDoc].slug}-back-${activeTemplate}.png`)
     );
 
     function renderPrintSheet() {
