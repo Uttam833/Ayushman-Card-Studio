@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Card Crop &amp; Print Studio — Ayushman, e-Shram, ABHA, Voter &amp; Aadhaar</title>
   <link
     rel="icon"
@@ -30,6 +30,10 @@
     }
 
     * { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: hidden;
+    }
 
     body {
       margin: 0;
@@ -65,6 +69,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -78,6 +83,7 @@
       font-weight: 800;
       font-size: 1.2rem;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -113,6 +119,8 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .doc-menu-btn:hover {
@@ -141,6 +149,7 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .container {
@@ -165,6 +174,7 @@
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      min-width: 0;
     }
 
     .panel-header {
@@ -191,6 +201,7 @@
       border: 1px solid var(--border);
       padding: 3px 8px;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
     .drop-zone {
@@ -235,6 +246,7 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       gap: 4px;
+      max-width: 100%;
     }
 
     .seg-btn {
@@ -274,6 +286,7 @@
       cursor: pointer;
       font-weight: 600;
       transition: background 0.15s ease, opacity 0.15s ease;
+      touch-action: manipulation;
     }
 
     button:disabled {
@@ -337,16 +350,13 @@
       margin-bottom: 14px;
     }
 
-    @media (max-width: 560px) {
-      .sides-grid { grid-template-columns: 1fr; }
-    }
-
     .side-card {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px;
       text-align: center;
       background: var(--surface-subtle);
+      min-width: 0;
     }
 
     .side-card img {
@@ -377,9 +387,11 @@
     }
 
     .nudge-grid input {
-      padding: 4px 6px;
+      padding: 5px 4px;
       width: 100%;
       background: #ffffff;
+      text-align: center;
+      font-size: 0.8rem;
     }
 
     .hint {
@@ -388,14 +400,22 @@
       margin-top: 8px;
     }
 
-    /* Sheet Preview & Tight Top Spacing */
+    /* Sheet Preview & Responsive Mobile Scaling */
     .sheet-wrapper {
       background: #cbd5e1;
       padding: 14px;
       border-radius: 12px;
-      overflow: auto;
+      overflow: hidden;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
+    }
+
+    .sheet-scale-box {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transform-origin: top center;
     }
 
     .print-sheet {
@@ -460,6 +480,101 @@
       color: var(--muted);
     }
 
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .topbar-inner {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+      }
+
+      .brand h1 {
+        font-size: 0.98rem;
+      }
+
+      .brand p {
+        font-size: 0.72rem;
+      }
+
+      .doc-menu {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .doc-menu::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pill {
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+
+      .container {
+        margin: 12px auto;
+        padding: 0 12px 22px;
+        gap: 14px;
+      }
+
+      .panel {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .drop-zone {
+        padding: 15px 12px;
+      }
+
+      .controls-row select {
+        max-width: 100%;
+      }
+
+      .segmented {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .seg-btn {
+        padding: 8px 8px;
+        font-size: 0.76rem;
+      }
+
+      .sides-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nudge-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      input[type="number"], select {
+        font-size: 16px;
+      }
+
+      #printBtn {
+        width: 100%;
+        margin-left: 0 !important;
+        padding: 10px 14px;
+      }
+
+      .sheet-wrapper {
+        padding: 10px;
+      }
+    }
+
     @media print {
       @page {
         size: auto;
@@ -471,6 +586,7 @@
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
+        overflow: visible !important;
       }
 
       .topbar, .no-print, .site-footer {
@@ -484,13 +600,16 @@
         max-width: none !important;
       }
 
-      .panel, .sheet-wrapper {
+      .panel, .sheet-wrapper, .sheet-scale-box {
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
         margin: 0 !important;
         background: #ffffff !important;
         overflow: visible !important;
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
       }
 
       .print-sheet {
@@ -511,6 +630,8 @@
           <p id="appSubtitle">Auto front &amp; back detection • PVC &amp; Lamination print templates</p>
         </div>
       </div>
+
+      <span class="pill" id="sizeBadge">PVC (85.6 × 54 mm)</span>
 
       <nav class="doc-menu" aria-label="Card Document Types">
         <button type="button" class="doc-menu-btn active" data-doc="ayushman">
@@ -551,8 +672,6 @@
           Aadhaar
         </button>
       </nav>
-
-      <span class="pill" id="sizeBadge">PVC (85.6 × 54 mm)</span>
     </div>
   </header>
 
@@ -655,637 +774,6 @@
         </p>
       </div>
 
-      <div class="sheet-wrapper">
-        <div id="printSheet" class="print-sheet a4"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    made with ❤️ by Uttam
-  </footer>
-
-  <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-    const DOC_PROFILES = {
-      ayushman: {
-        name: "Ayushman Card",
-        slug: "ayushman",
-        defaultLayout: "horizontal",
-        fixedFront: { x: 316, y: 284, w: 918, h: 462 },
-        fixedBack: { x: 1336, y: 284, w: 918, h: 462 },
-        backY: null,
-      },
-      eshram: {
-        name: "e-Shram Card",
-        slug: "eshram",
-        defaultLayout: "vertical",
-        fixedFront: null,
-        fixedBack: null,
-        backY: 615,
-      },
-      abha: {
-        name: "ABHA Card",
-        slug: "abha",
-        defaultLayout: "horizontal",
-        fixedFront: null,
-        fixedBack: { x: 980, y: 283, w: 739, h: 468 },
-        backY: null,
-      },
-      voter: {
-        name: "Voter ID Card (e-EPIC)",
-        slug: "voter-epic",
-        defaultLayout: "horizontal",
-        fixedFront: null,
-        fixedBack: { x: 980, y: 283, w: 739, h: 468 },
-        backY: null,
-      },
-      aadhaar: {
-        name: "Aadhaar Card",
-        slug: "aadhaar",
-        defaultLayout: "vertical",
-        fixedFront: null,
-        fixedBack: null,
-        backY: null,
-      },
-    };
-
-    const TEMPLATES = {
-      pvc: {
-        label: "PVC (85.6 × 54 mm)",
-        widthMm: "85.6mm",
-        heightMm: "54mm",
-        ratio: 85.6 / 54,
-        outWidthPx: 1011,
-        outHeightPx: 638,
-      },
-      lamination: {
-        label: "Lamination (90 × 57 mm)",
-        widthMm: "90mm",
-        heightMm: "57mm",
-        ratio: 90 / 57,
-        outWidthPx: 1063,
-        outHeightPx: 673,
-      },
-    };
-
-    const docButtons = document.querySelectorAll(".doc-menu-btn");
-    const appTitle = document.getElementById("appTitle");
-    const appSubtitle = document.getElementById("appSubtitle");
-    const uploadHeading = document.getElementById("uploadHeading");
-    const dropTitle = document.getElementById("dropTitle");
-    const docTag = document.getElementById("docTag");
-
-    const dropZone = document.getElementById("dropZone");
-    const fileInput = document.getElementById("fileInput");
-    const prevPageBtn = document.getElementById("prevPageBtn");
-    const nextPageBtn = document.getElementById("nextPageBtn");
-    const pageInfo = document.getElementById("pageInfo");
-    const layoutMode = document.getElementById("layoutMode");
-    const reDetectBtn = document.getElementById("reDetectBtn");
-    const statusBar = document.getElementById("statusBar");
-
-    const pvcBtn = document.getElementById("pvcBtn");
-    const laminationBtn = document.getElementById("laminationBtn");
-    const sizeBadge = document.getElementById("sizeBadge");
-    const printHint = document.getElementById("printHint");
-
-    const overlayCanvas = document.getElementById("overlayCanvas");
-    const overlayCtx = overlayCanvas.getContext("2d");
-
-    const sourceCanvas = document.createElement("canvas");
-    const sourceCtx = sourceCanvas.getContext("2d", { willReadFrequently: true });
-
-    const frontPreview = document.getElementById("frontPreview");
-    const backPreview = document.getElementById("backPreview");
-    const downloadFrontBtn = document.getElementById("downloadFrontBtn");
-    const downloadBackBtn = document.getElementById("downloadBackBtn");
-
-    const fInputs = {
-      x: document.getElementById("fX"),
-      y: document.getElementById("fY"),
-      w: document.getElementById("fW"),
-      h: document.getElementById("fH"),
-    };
-    const bInputs = {
-      x: document.getElementById("bX"),
-      y: document.getElementById("bY"),
-      w: document.getElementById("bW"),
-      h: document.getElementById("bH"),
-    };
-
-    const paperSize = document.getElementById("paperSize");
-    const copiesInput = document.getElementById("copiesInput");
-    const showGuides = document.getElementById("showGuides");
-    const printBtn = document.getElementById("printBtn");
-    const printSheet = document.getElementById("printSheet");
-
-    let activeDoc = "ayushman";
-    let activeTemplate = "pvc";
-    let pdfDoc = null;
-    let currentPage = 1;
-    let boxes = { front: null, back: null };
-    let croppedData = { front: null, back: null };
-
-    function selectDocType(docKey) {
-      activeDoc = docKey;
-      const profile = DOC_PROFILES[docKey];
-
-      docButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.doc === docKey);
-      });
-
-      const shortLabel = profile.name.replace(" Card", "").replace(" (e-EPIC)", "");
-      appTitle.textContent = `${profile.name} Crop & Print Studio`;
-      appSubtitle.textContent = `Auto front & back detection for ${profile.name} • PVC & Lamination print templates`;
-      uploadHeading.textContent = `1. Upload ${profile.name} PDF / Image`;
-      dropTitle.textContent = `Click to choose ${profile.name} PDF / Image`;
-      docTag.textContent = shortLabel;
-      document.title = `${profile.name} Crop & Print Studio`;
-
-      layoutMode.value = profile.defaultLayout;
-
-      if (sourceCanvas.width && sourceCanvas.height) {
-        runAutoDetect();
-      }
-    }
-
-    docButtons.forEach((btn) => {
-      btn.addEventListener("click", () => selectDocType(btn.dataset.doc));
-    });
-
-    function setPrintTemplate(mode) {
-      activeTemplate = mode;
-      const tpl = TEMPLATES[mode];
-
-      document.documentElement.style.setProperty("--card-w", tpl.widthMm);
-      document.documentElement.style.setProperty("--card-h", tpl.heightMm);
-      document.documentElement.style.setProperty("--card-ratio", String(tpl.ratio));
-
-      pvcBtn.classList.toggle("active", mode === "pvc");
-      laminationBtn.classList.toggle("active", mode === "lamination");
-      sizeBadge.textContent = tpl.label;
-
-      printHint.innerHTML =
-        mode === "lamination"
-          ? `Lamination template selected (<strong>90 × 57 mm</strong>) for easy trimming and sealing. Set browser print <strong>Scale = 100%</strong> and <strong>Margins = None</strong>.`
-          : `PVC template selected (<strong>85.6 × 54 mm</strong>). Set browser print <strong>Scale = 100%</strong> and <strong>Margins = None</strong>.`;
-
-      if (sourceCanvas.width && sourceCanvas.height && boxes.front && boxes.back) {
-        const profile = DOC_PROFILES[activeDoc];
-        if (!profile.fixedFront) {
-          boxes.front = normalizeCardAspect(boxes.front, sourceCanvas.width, sourceCanvas.height);
-        } else {
-          boxes.front = { ...profile.fixedFront };
-        }
-        if (!profile.fixedBack) {
-          boxes.back = normalizeCardAspect(boxes.back, sourceCanvas.width, sourceCanvas.height);
-          applyDocSpecificBackY();
-        } else {
-          boxes.back = { ...profile.fixedBack };
-        }
-        syncInputsFromBoxes();
-        applyCropsAndOverlay();
-      } else {
-        renderPrintSheet();
-      }
-    }
-
-    pvcBtn.addEventListener("click", () => setPrintTemplate("pvc"));
-    laminationBtn.addEventListener("click", () => setPrintTemplate("lamination"));
-
-    dropZone.addEventListener("click", () => fileInput.click());
-    dropZone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropZone.classList.add("dragover");
-    });
-    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
-    dropZone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropZone.classList.remove("dragover");
-      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-    });
-
-    fileInput.addEventListener("change", (e) => {
-      if (e.target.files[0]) handleFile(e.target.files[0]);
-    });
-
-    async function handleFile(file) {
-      statusBar.className = "status-bar";
-      statusBar.textContent = `Rendering ${DOC_PROFILES[activeDoc].name} and auto-detecting sides...`;
-
-      if (file.type === "application/pdf") {
-        const buffer = await file.arrayBuffer();
-        pdfDoc = await pdfjsLib.getDocument({ data: buffer }).promise;
-        currentPage = 1;
-        updatePageControls();
-        await renderPdfPage(currentPage);
-      } else {
-        pdfDoc = null;
-        currentPage = 1;
-        updatePageControls();
-        const img = new Image();
-        img.onload = () => {
-          sourceCanvas.width = img.naturalWidth;
-          sourceCanvas.height = img.naturalHeight;
-          sourceCtx.drawImage(img, 0, 0);
-          runAutoDetect();
-        };
-        img.src = URL.createObjectURL(file);
-      }
-    }
-
-    function updatePageControls() {
-      reDetectBtn.disabled = !sourceCanvas.width;
-      if (!pdfDoc) {
-        prevPageBtn.disabled = true;
-        nextPageBtn.disabled = true;
-        pageInfo.textContent = sourceCanvas.width ? "Image loaded" : "Page 0 / 0";
-        return;
-      }
-      prevPageBtn.disabled = currentPage <= 1;
-      nextPageBtn.disabled = currentPage >= pdfDoc.numPages;
-      pageInfo.textContent = `Page ${currentPage} / ${pdfDoc.numPages}`;
-    }
-
-    async function renderPdfPage(num) {
-      const page = await pdfDoc.getPage(num);
-      const viewport = page.getViewport({ scale: 3.0 });
-      sourceCanvas.width = viewport.width;
-      sourceCanvas.height = viewport.height;
-      await page.render({ canvasContext: sourceCtx, viewport }).promise;
-      updatePageControls();
-      runAutoDetect();
-    }
-
-    prevPageBtn.addEventListener("click", () => {
-      if (pdfDoc && currentPage > 1) {
-        currentPage--;
-        renderPdfPage(currentPage);
-      }
-    });
-
-    nextPageBtn.addEventListener("click", () => {
-      if (pdfDoc && currentPage < pdfDoc.numPages) {
-        currentPage++;
-        renderPdfPage(currentPage);
-      }
-    });
-
-    reDetectBtn.addEventListener("click", runAutoDetect);
-    layoutMode.addEventListener("change", runAutoDetect);
-
-    function findInkRegions(subX, subY, subW, subH, imgData, fullW, minCardHFrac = 0.14) {
-      const data = imgData.data;
-      const rowCounts = new Int32Array(subH);
-
-      for (let y = 0; y < subH; y++) {
-        const py = subY + y;
-        for (let x = 0; x < subW; x++) {
-          const px = subX + x;
-          const idx = (py * fullW + px) * 4;
-          if (data[idx] < 242 || data[idx + 1] < 242 || data[idx + 2] < 242) {
-            rowCounts[y]++;
-          }
-        }
-      }
-
-      const minRowInk = Math.max(4, Math.floor(subW * 0.08));
-      const segments = [];
-      let inSeg = false, segStart = 0;
-
-      for (let y = 0; y < subH; y++) {
-        if (rowCounts[y] >= minRowInk && !inSeg) {
-          inSeg = true;
-          segStart = y;
-        } else if ((rowCounts[y] < minRowInk || y === subH - 1) && inSeg) {
-          const segEnd = rowCounts[y] >= minRowInk ? y : y - 1;
-          inSeg = false;
-          if (segments.length && segStart - segments[segments.length - 1].end < 10) {
-            segments[segments.length - 1].end = segEnd;
-          } else {
-            segments.push({ start: segStart, end: segEnd });
-          }
-        }
-      }
-
-      const minCardH = Math.floor(subH * minCardHFrac);
-      const cardRowSegs = segments.filter((s) => s.end - s.start >= minCardH);
-
-      return cardRowSegs.map((seg) => {
-        const bandCols = new Int32Array(subW);
-        for (let y = seg.start; y <= seg.end; y++) {
-          const py = subY + y;
-          for (let x = 0; x < subW; x++) {
-            const px = subX + x;
-            const idx = (py * fullW + px) * 4;
-            if (data[idx] < 242 || data[idx + 1] < 242 || data[idx + 2] < 242) {
-              bandCols[x]++;
-            }
-          }
-        }
-        const minColInk = Math.max(3, Math.floor((seg.end - seg.start) * 0.08));
-        let left = 0, right = subW - 1;
-        while (left < subW && bandCols[left] < minColInk) left++;
-        while (right > left && bandCols[right] < minColInk) right--;
-
-        return {
-          x: subX + left,
-          y: subY + seg.start,
-          w: Math.max(10, right - left + 1),
-          h: Math.max(10, seg.end - seg.start + 1),
-        };
-      });
-    }
-
-    function normalizeCardAspect(box, maxW, maxH, forceRatio = false) {
-      const targetRatio = TEMPLATES[activeTemplate].ratio;
-      let { x, y, w, h } = box;
-      const currentRatio = w / h;
-
-      if (forceRatio || Math.abs(currentRatio - targetRatio) < 0.45) {
-        if (forceRatio) {
-          h = w / targetRatio;
-        } else if (currentRatio > targetRatio) {
-          h = w / targetRatio;
-        } else {
-          const cx = x + w / 2;
-          w = h * targetRatio;
-          x = Math.max(0, Math.min(maxW - w, cx - w / 2));
-        }
-        x = Math.max(0, Math.min(maxW - w, x));
-        y = Math.max(0, Math.min(maxH - h, y));
-      }
-
-      return {
-        x: Math.round(x),
-        y: Math.round(y),
-        w: Math.round(w),
-        h: Math.round(h),
-      };
-    }
-
-    function applyDocSpecificBackY() {
-      const profile = DOC_PROFILES[activeDoc];
-      if (!boxes.back || typeof profile.backY !== "number") return;
-      const maxY = Math.max(0, sourceCanvas.height - boxes.back.h);
-      boxes.back.y = Math.min(maxY, Math.max(0, profile.backY));
-    }
-
-    function runAutoDetect() {
-      const W = sourceCanvas.width;
-      const H = sourceCanvas.height;
-      if (!W || !H) return;
-
-      const tpl = TEMPLATES[activeTemplate];
-      const profile = DOC_PROFILES[activeDoc];
-
-      if (profile.fixedFront) {
-        boxes.front = { ...profile.fixedFront };
-      }
-      if (profile.fixedBack) {
-        boxes.back = { ...profile.fixedBack };
-      }
-
-      if (profile.fixedFront && profile.fixedBack) {
-        syncInputsFromBoxes();
-        applyCropsAndOverlay();
-        statusBar.className = "status-bar ok";
-        statusBar.textContent = `${profile.name} using fixed coordinates (${tpl.label}).`;
-        return;
-      }
-
-      const scanScale = Math.min(1, 800 / W);
-      const sW = Math.round(W * scanScale);
-      const sH = Math.round(H * scanScale);
-
-      const scanCanvas = document.createElement("canvas");
-      scanCanvas.width = sW;
-      scanCanvas.height = sH;
-      const sCtx = scanCanvas.getContext("2d");
-      sCtx.drawImage(sourceCanvas, 0, 0, sW, sH);
-      const imgData = sCtx.getImageData(0, 0, sW, sH);
-
-      const mode = layoutMode.value;
-      let frontScan = null;
-      let backScan = null;
-
-      if (mode === "vertical") {
-        const fullRegions = findInkRegions(0, 0, sW, sH, imgData, sW, 0.11);
-        if (fullRegions.length >= 2) {
-          const sortedByArea = [...fullRegions].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2);
-          sortedByArea.sort((a, b) => a.y - b.y);
-          frontScan = sortedByArea[0];
-          backScan = sortedByArea[1];
-        } else if (fullRegions.length === 1) {
-          const r = fullRegions[0];
-          const halfH = Math.floor(r.h * 0.48);
-          frontScan = { x: r.x, y: r.y, w: r.w, h: halfH };
-          backScan = { x: r.x, y: r.y + Math.floor(r.h * 0.52), w: r.w, h: halfH };
-        }
-      } else {
-        const halfW = Math.floor(sW / 2);
-        const leftRegions = findInkRegions(0, 0, halfW, sH, imgData, sW, 0.12);
-        const rightRegions = findInkRegions(halfW, 0, sW - halfW, sH, imgData, sW, 0.12);
-
-        if (leftRegions.length) frontScan = leftRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0];
-
-        if (activeDoc === "voter" && frontScan) {
-          const rightBand = rightRegions.length
-            ? rightRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0]
-            : null;
-          const backX = rightBand ? Math.max(halfW, rightBand.x) : Math.max(halfW, frontScan.x + frontScan.w + Math.round(sW * 0.02));
-          const backW = rightBand
-            ? Math.min(sW - backX - 4, Math.max(frontScan.w, rightBand.w))
-            : Math.min(frontScan.w, sW - backX - 16);
-          backScan = {
-            x: backX,
-            y: frontScan.y,
-            w: backW,
-            h: backW / tpl.ratio,
-          };
-        } else if (mode === "horizontal" || (mode === "auto" && leftRegions.length >= 1 && rightRegions.length >= 1)) {
-          if (rightRegions.length) backScan = rightRegions.sort((a, b) => b.w * b.h - a.w * a.h)[0];
-        }
-
-        if ((!frontScan || !backScan) && mode === "auto") {
-          const fullRegions = findInkRegions(0, 0, sW, sH, imgData, sW, 0.11);
-          if (fullRegions.length >= 2) {
-            const topTwo = [...fullRegions].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2);
-            topTwo.sort((a, b) => a.y - b.y);
-            frontScan = topTwo[0];
-            backScan = topTwo[1];
-          }
-        }
-      }
-
-      if (!frontScan) {
-        frontScan = mode === "vertical"
-          ? { x: sW * 0.12, y: sH * 0.08, w: sW * 0.76, h: (sW * 0.76) / tpl.ratio }
-          : { x: sW * 0.06, y: sH * 0.08, w: sW * 0.41, h: (sW * 0.41) / tpl.ratio };
-      }
-      if (!backScan) {
-        backScan = mode === "vertical"
-          ? { x: sW * 0.12, y: sH * 0.48, w: sW * 0.76, h: (sW * 0.76) / tpl.ratio }
-          : { x: sW * 0.53, y: sH * 0.08, w: sW * 0.41, h: (sW * 0.41) / tpl.ratio };
-      }
-
-      const inv = 1 / scanScale;
-
-      if (!profile.fixedFront) {
-        boxes.front = normalizeCardAspect({
-          x: frontScan.x * inv,
-          y: frontScan.y * inv,
-          w: frontScan.w * inv,
-          h: frontScan.h * inv,
-        }, W, H, false);
-      }
-
-      if (!profile.fixedBack) {
-        boxes.back = normalizeCardAspect({
-          x: backScan.x * inv,
-          y: backScan.y * inv,
-          w: backScan.w * inv,
-          h: backScan.h * inv,
-        }, W, H, activeDoc === "voter");
-        applyDocSpecificBackY();
-      }
-
-      syncInputsFromBoxes();
-      applyCropsAndOverlay();
-
-      statusBar.className = "status-bar ok";
-      statusBar.textContent = `${profile.name} detected (${tpl.label}).`;
-    }
-
-    function syncInputsFromBoxes() {
-      if (boxes.front) {
-        fInputs.x.value = boxes.front.x;
-        fInputs.y.value = boxes.front.y;
-        fInputs.w.value = boxes.front.w;
-        fInputs.h.value = boxes.front.h;
-      }
-      if (boxes.back) {
-        bInputs.x.value = boxes.back.x;
-        bInputs.y.value = boxes.back.y;
-        bInputs.w.value = boxes.back.w;
-        bInputs.h.value = boxes.back.h;
-      }
-    }
-
-    function readBoxesFromInputs() {
-      if (!boxes.front || !boxes.back) return;
-      boxes.front = {
-        x: parseInt(fInputs.x.value, 10) || 0,
-        y: parseInt(fInputs.y.value, 10) || 0,
-        w: Math.max(20, parseInt(fInputs.w.value, 10) || 100),
-        h: Math.max(20, parseInt(fInputs.h.value, 10) || 60),
-      };
-      boxes.back = {
-        x: parseInt(bInputs.x.value, 10) || 0,
-        y: parseInt(bInputs.y.value, 10) || 0,
-        w: Math.max(20, parseInt(bInputs.w.value, 10) || 100),
-        h: Math.max(20, parseInt(bInputs.h.value, 10) || 60),
-      };
-      applyCropsAndOverlay();
-    }
-
-    Object.values(fInputs).concat(Object.values(bInputs)).forEach((inp) => {
-      inp.addEventListener("input", readBoxesFromInputs);
-    });
-
-    function extractCardDataUrl(box) {
-      const tpl = TEMPLATES[activeTemplate];
-      const out = document.createElement("canvas");
-      out.width = tpl.outWidthPx;
-      out.height = tpl.outHeightPx;
-      const oCtx = out.getContext("2d");
-      oCtx.fillStyle = "#ffffff";
-      oCtx.fillRect(0, 0, out.width, out.height);
-      oCtx.drawImage(sourceCanvas, box.x, box.y, box.w, box.h, 0, 0, out.width, out.height);
-      return out.toDataURL("image/png");
-    }
-
-    function applyCropsAndOverlay() {
-      const W = sourceCanvas.width;
-      const H = sourceCanvas.height;
-      if (!W || !H || !boxes.front || !boxes.back) return;
-
-      overlayCanvas.width = W;
-      overlayCanvas.height = H;
-      overlayCtx.drawImage(sourceCanvas, 0, 0);
-
-      overlayCtx.lineWidth = Math.max(4, Math.round(W * 0.004));
-      overlayCtx.strokeStyle = "#16a34a";
-      overlayCtx.strokeRect(boxes.front.x, boxes.front.y, boxes.front.w, boxes.front.h);
-
-      overlayCtx.strokeStyle = "#0d9488";
-      overlayCtx.strokeRect(boxes.back.x, boxes.back.y, boxes.back.w, boxes.back.h);
-
-      croppedData.front = extractCardDataUrl(boxes.front);
-      croppedData.back = extractCardDataUrl(boxes.back);
-
-      frontPreview.src = croppedData.front;
-      backPreview.src = croppedData.back;
-      downloadFrontBtn.disabled = false;
-      downloadBackBtn.disabled = false;
-
-      renderPrintSheet();
-    }
-
-    function downloadDataUrl(url, filename) {
-      if (!url) return;
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      link.click();
-    }
-
-    downloadFrontBtn.addEventListener("click", () =>
-      downloadDataUrl(croppedData.front, `${DOC_PROFILES[activeDoc].slug}-front-${activeTemplate}.png`)
-    );
-    downloadBackBtn.addEventListener("click", () =>
-      downloadDataUrl(croppedData.back, `${DOC_PROFILES[activeDoc].slug}-back-${activeTemplate}.png`)
-    );
-
-    function renderPrintSheet() {
-      printSheet.className = `print-sheet ${paperSize.value}`;
-      printSheet.innerHTML = "";
-      const copies = Math.max(1, Math.min(3, parseInt(copiesInput.value, 10) || 1));
-      const borderClass = showGuides.checked ? "" : "no-border";
-
-      for (let c = 0; c < copies; c++) {
-        const pairRow = document.createElement("div");
-        pairRow.className = "card-pair-row";
-
-        ["front", "back"].forEach((side) => {
-          const slot = document.createElement("div");
-          slot.className = `card-slot ${borderClass}`;
-          if (croppedData[side]) {
-            const img = document.createElement("img");
-            img.src = croppedData[side];
-            img.alt = `${side} card`;
-            slot.appendChild(img);
-          } else {
-            slot.style.color = "#94a3b8";
-            slot.style.fontSize = "12px";
-            slot.textContent = side.toUpperCase();
-          }
-          pairRow.appendChild(slot);
-        });
-
-        printSheet.appendChild(pairRow);
-      }
-    }
-
-    paperSize.addEventListener("change", renderPrintSheet);
-    copiesInput.addEventListener("change", renderPrintSheet);
-    showGuides.addEventListener("change", renderPrintSheet);
-    printBtn.addEventListener("click", () => window.print());
-
-    setPrintTemplate("pvc");
-  </script>
-</body>
-</html>
+      <div class="sheet-wrapper" id="sheetWrapper">
+        <div class="sheet-scale-box" id="sheetScaleBox">
+          <div id="printSheet" class="
