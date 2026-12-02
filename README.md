@@ -1,3 +1,4 @@
+# Ayushman Card Studio
 # Ayushman Card Crop & Print Studio
 
 A lightweight, client-side web tool built with HTML, CSS, JavaScript, and `pdf.js` to auto-detect, crop, and print front and back card layouts from PDFs or images—ready for static hosting on **GitHub Pages**.
